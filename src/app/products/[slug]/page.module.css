@@ -1,0 +1,124 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 46vh;
+  overflow: hidden;
+  background-color: var(--color-royal);
+}
+
+.heroImage {
+  object-fit: cover;
+  opacity: 0.6;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--color-royal) 0%, rgba(73, 42, 26, 0.75) 55%, rgba(255, 255, 240, 0.55) 100%);
+}
+
+.heroInner {
+  position: relative;
+  max-width: 1360px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 40px 40px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: clamp(11px, calc(8.8px + 0.222vw), 12px);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest-xl);
+  color: var(--color-ivory);
+}
+
+.backLink:hover {
+  color: var(--color-ivory);
+}
+
+.heading {
+  margin-top: 16px;
+  font-size: clamp(22px, 2.00vw + 0.4rem, 36px);
+  color: var(--color-ivory);
+}
+
+@media (min-width: 1024px) {
+  .heading {
+    font-size: clamp(30px, 2.67vw + 0.4rem, 48px);
+  }
+}
+
+.description {
+  margin-top: 12px;
+  max-width: 560px;
+  font-size: clamp(12px, calc(10.3px + 0.259vw), 14px);
+  color: var(--color-ivory);
+}
+
+.section {
+  background-color: #fffff0;
+  padding: 64px 0;
+}
+
+.sectionInner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    gap: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.ctaRow {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px;
+  border-radius: 20px;
+  background-color: var(--color-royal);
+  text-align: center;
+}
+
+.ctaRow .ctaText {
+  color: var(--color-ivory);
+}
+
+.ctaText {
+  max-width: 440px;
+  font-size: clamp(12px, calc(10.3px + 0.259vw), 14px);
+  color: var(--color-royal);
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}

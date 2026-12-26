@@ -1,0 +1,77 @@
+import { notFound } from "next/navigation"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+import ProductCard from "@/components/ProductCard"
+import Button from "@/components/ui/Button"
+import { QuoteButton } from "@/components/QuoteModal"
+import { categories, getCategory } from "@/data/products"
+import { primaryWhatsApp, toWhatsAppHref } from "@/lib/business"
+import styles from "./page.module.css"
+
+export function generateStaticParams() {
+  return categories.map((c) => ({ slug: c.slug }))
+}
+
+// Search results cut descriptions off at about 160 characters; end on a whole word.
+const toSnippet = (text, max = 158) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(" ", max))}…`)
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params
+  const category = getCategory(slug)
+  if (!category) return {}
+  return {
+    title: category.name,
+    description: toSnippet(`${category.description} Rent from BMS Tent House, Bengaluru.`),
+  }
+}
+
+export default async function CategoryPage({ params }) {
+  const { slug } = await params
+  const category = getCategory(slug)
+  if (!category) notFound()
+
+  return (
+    <>
+      <section className={styles.hero}>
+        <div className={styles.heroInner}>
+          <Link href="/products" className={styles.backLink}>
+            <ArrowRight size={14} style={{ transform: "rotate(180deg)" }} />
+            All Products &amp; Services
+          </Link>
+          <h1 className={styles.heading}>{category.name}</h1>
+          <p className={styles.description}>{category.description}</p>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.sectionInner}>
+          <div className={styles.grid}>
+            {category.products.map((product) => (
+              <ProductCard key={product.name} product={product} categoryName={category.name} />
+            ))}
+          </div>
+
+          <div className={styles.ctaRow}>
+            <p className={styles.ctaText}>
+              Don&apos;t see exactly what you need? Tell us about your event and we&apos;ll help you put the right
+              setup together.
+            </p>
+            <div className={styles.ctaActions}>
+              <Button
+                href={toWhatsAppHref(primaryWhatsApp, `Hello BMS Tent House, I'd like to enquire about ${category.name}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                icon="whatsapp"
+              >
+                Enquire on WhatsApp
+              </Button>
+              <QuoteButton variant="outline-light">
+                Request a Quote
+              </QuoteButton>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}

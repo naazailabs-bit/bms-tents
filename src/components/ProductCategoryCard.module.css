@@ -1,0 +1,57 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(73, 42, 26, 0.1);
+  background-color: #fffff0;
+}
+
+.imageWrap {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.6s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.05);
+}
+
+.code {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.title {
+  font-size: clamp(16px, calc(14.7px + 0.370vw), 20px);
+}
+
+.description {
+  margin-top: 8px;
+  flex: 1;
+  font-size: clamp(12px, calc(10.3px + 0.259vw), 14px);
+  line-height: 1.6;
+  color: var(--color-royal);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}

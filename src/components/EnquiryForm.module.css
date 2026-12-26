@@ -1,0 +1,93 @@
+.form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.span2 {
+  grid-column: 1 / -1;
+}
+
+.field {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid rgba(73, 42, 26, 0.2);
+  background-color: #fffff0;
+  padding: 10px 14px;
+  font-size: clamp(12px, calc(10.3px + 0.259vw), 14px);
+  color: var(--color-royal);
+  font-family: var(--font-sans);
+}
+
+.input::placeholder {
+  color: rgba(73, 42, 26, 0.65);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-royal);
+}
+
+.selectPlaceholder {
+  color: rgba(73, 42, 26, 0.65);
+}
+
+.chevron {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-royal);
+}
+
+.error {
+  margin-top: 4px;
+  font-size: clamp(11px, calc(8.8px + 0.222vw), 12px);
+  color: #c0392b;
+}
+
+.submitError {
+  grid-column: 1 / -1;
+  font-size: clamp(12px, calc(10.3px + 0.259vw), 14px);
+  color: #c0392b;
+}
+
+.submit {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+.submit:disabled {
+  opacity: 0.6;
+}
+
+.successBox {
+  border: 1px solid var(--color-powder);
+  background-color: var(--color-ivory-light);
+  padding: 40px;
+  text-align: center;
+}
+
+.successHeading {
+  font-size: clamp(15px, 1.33vw + 0.4rem, 24px);
+}
+
+.successText {
+  margin-top: 12px;
+  font-size: clamp(12px, calc(10.3px + 0.259vw), 14px);
+  color: var(--color-royal);
+}
+
+.successAction {
+  margin-top: 20px;
+}
