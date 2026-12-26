@@ -5,7 +5,7 @@
 export const business = {
   name: "BMS Tent House",
   tagline: "Making Every Event Memorable.",
-  website: "www.bmstenthouse.in",
+  website: "www.bmstenthouse.com",
   email: "bmstenthouse01@gmail.com",
   catalogueUrl: "/catalogue/bms-tent-house-catalogue.pdf",
   // Not yet supplied — set this once the Google Business Profile URL is confirmed.
